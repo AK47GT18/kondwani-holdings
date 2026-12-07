@@ -29,7 +29,7 @@ export default function ContactPage() {
       <section aria-label="Headquarters location map" className="w-full bg-white">
         <iframe
           title="Kondani Holdings Group Headquarters — Lilongwe, Malawi"
-          src="https://maps.google.com/maps?q=Area+13+Lilongwe+Malawi&z=13&output=embed"
+          src="https://maps.google.com/maps?q=-13.9626,33.7741+(Kondani+Holdings+Group+HQ)&z=14&output=embed"
           className="h-[340px] w-full border-t border-border-subtle sm:h-[400px]"
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"

@@ -4,11 +4,13 @@ import Image from "next/image";
 import { useState } from "react";
 import type { IconType } from "react-icons";
 import {
+  LuArrowRight,
   LuBuilding2,
   LuCar,
   LuCheck,
   LuCpu,
   LuHardHat,
+  LuMapPin,
   LuPackage,
   LuSprout,
 } from "react-icons/lu";
@@ -29,75 +31,54 @@ const SECTOR_ICONS: Record<string, IconType> = {
 };
 
 const SECTOR_IMAGES: Record<string, string> = {
-  Technology: "/images/card-leadership.jpg",
-  "General Trade": "/images/card-operations.jpg",
-  "Real Estate": "/images/hero-enterprise.jpg",
-  Transportation: "/images/hero-enterprise.jpg",
-  Agriculture: "/images/card-operations.jpg",
-  Construction: "/images/card-leadership.jpg",
+  Technology: "/images/service-technology.jpg",
+  "General Trade": "/images/service-trade.jpg",
+  "Real Estate": "/images/service-realestate.jpg",
+  Transportation: "/images/service-carhire.jpg",
+  Agriculture: "/images/service-farms.jpg",
+  Construction: "/images/service-construction.jpg",
 };
 
 export function ServicesExplorer({ services }: ServicesExplorerProps) {
-  const [activeSlug, setActiveSlug] = useState(services[0]?.slug ?? "");
-  const active =
-    services.find((s) => s.slug === activeSlug) ?? services[0];
+  const [activeIndex, setActiveIndex] = useState(0);
+  const active = services[activeIndex] ?? services[0];
 
   if (!active) return null;
 
   const ActiveIcon = SECTOR_ICONS[active.sector] ?? LuBuilding2;
-  const activeImage = SECTOR_IMAGES[active.sector] ?? "/images/card-operations.jpg";
+  const activeImage =
+    SECTOR_IMAGES[active.sector] ?? "/images/card-operations.jpg";
+  const nextService = services[(activeIndex + 1) % services.length];
 
   return (
-    <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-      {/* Left: Interactive 6-Pillar Selector */}
+    <div>
+      {/* Horizontal Sector Tab Strip */}
       <div
-        className="space-y-2 lg:col-span-4"
         role="tablist"
         aria-label="Select a subsidiary service pillar"
+        className="flex items-center gap-2.5 overflow-x-auto pb-2"
       >
-        {services.map((service) => {
+        {services.map((service, index) => {
           const Icon = SECTOR_ICONS[service.sector] ?? LuBuilding2;
-          const isSelected = service.slug === active.slug;
+          const isSelected = index === activeIndex;
           return (
             <button
               key={service.slug}
               type="button"
               role="tab"
               aria-selected={isSelected}
-              onClick={() => setActiveSlug(service.slug)}
-              className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl px-4 py-3.5 text-left transition-all duration-150 ${
+              onClick={() => setActiveIndex(index)}
+              className={`inline-flex shrink-0 cursor-pointer items-center gap-2.5 rounded-full border px-4 py-2.5 text-xs font-medium tracking-tight transition-colors duration-150 ${
                 isSelected
-                  ? "bg-purple-brand text-white shadow-sm"
-                  : "bg-white text-foreground shadow-xs hover:bg-purple-tint/40"
+                  ? "border-purple-brand bg-purple-brand text-white"
+                  : "border-border-subtle bg-white text-foreground hover:border-purple-brand/45"
               }`}
             >
-              <div className="flex items-center gap-3.5">
-                <span
-                  aria-hidden="true"
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
-                    isSelected
-                      ? "bg-white text-purple-brand"
-                      : "bg-purple-tint text-purple-brand"
-                  }`}
-                >
-                  <Icon className="h-4.5 w-4.5" />
-                </span>
-                <div>
-                  <p className="text-sm font-semibold tracking-tight">
-                    {service.name}
-                  </p>
-                  <p
-                    className={`text-xs ${
-                      isSelected ? "text-[#dfd7ec]" : "text-muted"
-                    }`}
-                  >
-                    {service.sector}
-                  </p>
-                </div>
-              </div>
+              <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>{service.sector}</span>
               <span
-                className={`font-mono text-xs font-semibold ${
-                  isSelected ? "text-white" : "text-purple-brand/50"
+                className={`font-mono text-[11px] ${
+                  isSelected ? "text-[#dfd7ec]" : "text-muted"
                 }`}
               >
                 {service.number}
@@ -107,40 +88,50 @@ export function ServicesExplorer({ services }: ServicesExplorerProps) {
         })}
       </div>
 
-      {/* Right: Rich Borderless Editorial Detail Panel */}
+      {/* Clean Asymmetric Editorial Showcase */}
       <div
         role="tabpanel"
-        className="overflow-hidden rounded-3xl bg-white shadow-md lg:col-span-8"
+        key={active.slug}
+        className="animate-fade-up mt-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12"
       >
-        <div className="relative aspect-[16/7] w-full overflow-hidden">
-          <Image
-            src={activeImage}
-            alt={active.name}
-            fill
-            sizes="(max-width: 1024px) 100vw, 66vw"
-            className="object-cover"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-purple-deep/85 via-purple-deep/25 to-transparent"
-          />
-          <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-white sm:p-8">
-            <div>
+        {/* Left: Editorial Photo Frame */}
+        <div className="lg:col-span-5">
+          <div className="relative aspect-[4/4.2] w-full overflow-hidden rounded-3xl">
+            <Image
+              src={activeImage}
+              alt={active.name}
+              fill
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              className="object-cover"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-purple-deep/90 via-purple-deep/20 to-transparent"
+            />
+            <div className="absolute inset-x-0 bottom-0 p-6 text-white">
               <p className="inline-flex items-center gap-2 text-xs font-medium text-[#dfd7ec]">
                 <ActiveIcon className="h-4 w-4" aria-hidden="true" />
                 <span>
                   {active.number} · {active.sector}
                 </span>
               </p>
-              <h2 className="mt-1.5 text-2xl font-semibold tracking-tight sm:text-3xl">
-                {active.name}
-              </h2>
+              <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-white/85">
+                <LuMapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Lilongwe, Blantyre, Mzuzu, Zomba &amp; Mangochi</span>
+              </p>
             </div>
           </div>
         </div>
 
-        <div className="p-6 sm:p-8 lg:p-10">
-          <p className="text-base leading-relaxed text-foreground">
+        {/* Right: High-Whitespace Capabilities Breakdown */}
+        <div className="lg:col-span-7">
+          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-purple-brand">
+            {active.number} — {active.sector}
+          </p>
+          <h2 className="mt-2 text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
+            {active.name}
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-muted">
             {active.description}
           </p>
 
@@ -188,12 +179,22 @@ export function ServicesExplorer({ services }: ServicesExplorerProps) {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-6">
-            <span className="text-xs text-muted">
-              Available across Lilongwe, Blantyre, Mzuzu, Zomba &amp; Mangochi
-            </span>
             <PillButton variant="primary" withArrow href="/contact">
               Request Proposal
             </PillButton>
+
+            {nextService && (
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveIndex((prev) => (prev + 1) % services.length)
+                }
+                className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-purple-brand hover:underline"
+              >
+                <span>Next: {nextService.sector}</span>
+                <LuArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            )}
           </div>
         </div>
       </div>

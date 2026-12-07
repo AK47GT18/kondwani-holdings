@@ -10,14 +10,13 @@ import {
   LuTarget,
   LuTrendingUp,
 } from "react-icons/lu";
-import { PresenceSection } from "@/components/sections/PresenceSection";
+import { GroupAdvantageSection } from "@/components/sections/GroupAdvantageSection";
 import { SubpageLayout } from "@/components/sections/SubpageLayout";
 import { PillButton } from "@/components/ui/PillButton";
 import {
   CORE_VALUES,
   FEATURED_PROJECTS,
   HERO_STATS,
-  PRESENCE_LOCATIONS,
 } from "@/lib/kondani-data";
 
 export const metadata: Metadata = {
@@ -242,7 +241,7 @@ export default function AboutPage() {
                 return (
                   <article
                     key={value.number}
-                    className="flex flex-col justify-between rounded-2xl border border-border-subtle border-t-2 border-t-purple-brand bg-white p-7 transition-colors hover:border-purple-brand/50"
+                    className="flex flex-col justify-between rounded-2xl border border-border-subtle bg-white p-7 transition-colors hover:border-purple-brand/50"
                   >
                     <div className="flex items-start justify-between gap-4">
                       <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-purple-tint text-purple-brand">
@@ -269,13 +268,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 5. National Presence */}
-      <PresenceSection
-        eyebrow="Our Presence"
-        title="Rooted in Malawi, growing regionally"
-        description="Kondani Holdings Group operates across Malawi's major cities and economic corridors, with strategic ambitions for regional expansion across Southern Africa."
-        locations={PRESENCE_LOCATIONS}
-      />
+      {/* 5. Group Advantage */}
+      <GroupAdvantageSection id="advantage" />
     </SubpageLayout>
   );
 }

@@ -20,7 +20,7 @@ export const NAV_LINKS: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Blog", href: "/blog" },
+  { label: "Careers", href: "/careers" },
 ];
 
 export const HERO_STATS = [
@@ -218,37 +218,57 @@ export const SUBSIDIARIES: ServiceDetail[] = [
   },
 ];
 
-export const PRESENCE_LOCATIONS: (PresenceLocation & { detail: string })[] = [
+export const PRESENCE_LOCATIONS: (PresenceLocation & {
+  detail: string;
+  keyAdvantage: string;
+  corridorFocus: string;
+  highlightMetric: string;
+})[] = [
   {
     city: "Lilongwe",
     role: "Group Headquarters · Capital City",
     isHeadquarters: true,
+    highlightMetric: "Central Executive & Governance Hub",
+    keyAdvantage: "Unified Group Governance & Oversight",
+    corridorFocus: "National & Institutional Partnerships",
     detail:
-      "Central executive governance, group capital allocation, technology operations, and corporate administration.",
+      "Home to our corporate headquarters, overseeing group strategy, institutional partnerships, and nationwide project delivery.",
   },
   {
     city: "Blantyre",
     role: "Commercial Hub · Southern Operations",
+    highlightMetric: "Southern Commercial Gateway",
+    keyAdvantage: "Rapid Southern Logistics & Dispatch",
+    corridorFocus: "Industrial Trade & Corporate Mobility",
     detail:
-      "Commercial trading, corporate fleet logistics, and institutional client partnerships across the Southern Region.",
+      "Serving Malawi's primary commercial and industrial corridor with rapid logistics, wholesale distribution, and executive fleet services.",
   },
   {
     city: "Mzuzu",
     role: "Northern Region · Agriculture & Trade",
+    highlightMetric: "Northern Growth Corridor",
+    keyAdvantage: "Direct Out-Grower & Producer Sourcing",
+    corridorFocus: "Agro-Commodities & Regional Distribution",
     detail:
-      "Northern agricultural value chains, commodity aggregation, and general trade distribution.",
+      "Connecting northern agricultural producers and commercial buyers through reliable supply chains and regional trade infrastructure.",
   },
   {
     city: "Zomba",
     role: "Former Capital · Real Estate & Education",
+    highlightMetric: "Civic & Residential Corridor",
+    keyAdvantage: "Turnkey Residential & Civic Delivery",
+    corridorFocus: "Residential & Institutional Development",
     detail:
-      "Residential and institutional real estate development supporting academic and civic growth.",
+      "Supporting urban housing, civic infrastructure, and long-term property stewardship in one of Malawi's historic university cities.",
   },
   {
     city: "Mangochi",
     role: "Lake Malawi Region · Farms & Tourism",
+    highlightMetric: "Lakeshore Agro & Hospitality Hub",
+    keyAdvantage: "All-Season Precision Irrigation",
+    corridorFocus: "Precision Farming & Tourism Travel",
     detail:
-      "Lakeshore agricultural production, hospitality mobility, and regional tourism infrastructure.",
+      "Combining climate-resilient irrigated farming with 4x4 tourism mobility along Malawi's premier lakeshore destination.",
   },
 ];
 
@@ -327,91 +347,143 @@ export const FEATURED_PROJECTS: GroupProject[] = [
   },
 ];
 
-export interface BlogPost {
-  slug: string;
+export interface CareerOpening {
+  id: string;
   title: string;
-  category: "Technology" | "Agriculture" | "Real Estate" | "Infrastructure" | "Group News";
-  date: string;
-  readTime: string;
-  author: string;
-  authorRole: string;
-  image: string;
-  imageAlt: string;
-  excerpt: string;
-  content: string[];
+  subsidiary: string;
+  department: "Technology" | "Real Estate" | "Agriculture" | "Construction" | "Transportation" | "General Trade";
+  location: string;
+  type: "Full-time" | "Contract";
+  summary: string;
+  responsibilities: string[];
+  requirements: string[];
+  benefits: string[];
 }
 
-export const BLOG_POSTS: BlogPost[] = [
+export const CAREER_OPENINGS: CareerOpening[] = [
   {
-    slug: "digital-transformation-malawi-enterprises",
-    title: "Accelerating Digital Transformation Across Malawi's Enterprise Sector",
-    category: "Technology",
-    date: "November 18, 2025",
-    readTime: "4 min read",
-    author: "Kondani Editorial",
-    authorRole: "Techgenius Systems Ltd",
-    image: "/images/card-leadership.jpg",
-    imageAlt: "Executives reviewing digital strategy in a sunlit boardroom",
-    excerpt:
-      "How Techgenius Systems Ltd is helping financial institutions, logistics operators, and mid-market firms modernize legacy workflows with reliable cloud software.",
-    content: [
-      "Across Malawi's commercial corridors in Lilongwe and Blantyre, mid-sized and institutional organizations are moving rapidly away from fragmented spreadsheets toward integrated digital platforms.",
-      "Through Techgenius Systems Ltd, Kondani Holdings Group partners with leadership teams to design resilient web portals, automated inventory pipelines, and secure data reporting tools tailored to local connectivity realities.",
-      "Our engineering philosophy prioritizes reliability, clean user interfaces, and long-term maintainability — ensuring technology becomes a measurable driver of operational margin rather than an overhead cost.",
+    id: "software-engineer-techgenius",
+    title: "Full-Stack Software Engineer",
+    subsidiary: "Techgenius Systems Ltd",
+    department: "Technology",
+    location: "Lilongwe, Malawi",
+    type: "Full-time",
+    summary:
+      "Design, build, and maintain enterprise web applications, institutional portals, and cloud integrations for clients across Malawi.",
+    responsibilities: [
+      "Architect modern TypeScript, React, and backend API services",
+      "Collaborate with enterprise clients on workflow automation",
+      "Maintain high code quality, security, and uptime standards",
+    ],
+    requirements: [
+      "Bachelor's degree in Computer Science, Software Engineering, or equivalent experience",
+      "3+ years building production TypeScript/React and Node.js or Python applications",
+      "Strong understanding of relational databases, REST APIs, and OWASP security",
+    ],
+    benefits: [
+      "Competitive salary and performance-linked annual bonus",
+      "Medical cover and professional certification sponsorship",
+      "Collaborative engineering culture at Area 13, Lilongwe",
     ],
   },
   {
-    slug: "climate-resilient-commercial-agriculture",
-    title: "Climate-Resilient Agronomy & Export Readiness at Kondani Farms",
-    category: "Agriculture",
-    date: "October 29, 2025",
-    readTime: "5 min read",
-    author: "Kondani Editorial",
-    authorRole: "Kondani Farms",
-    image: "/images/card-operations.jpg",
-    imageAlt: "Modern sustainable agricultural and clean-energy infrastructure",
-    excerpt:
-      "Why precision irrigation, soil stewardship, and post-harvest grading are unlocking higher yields and regional export standards for Malawian agribusiness.",
-    content: [
-      "Agriculture remains the backbone of Malawi's economy, yet shifting rainfall patterns demand disciplined investment in water efficiency and modern agronomy.",
-      "At Kondani Farms, we combine mechanized land preparation with targeted soil testing and structured post-harvest storage across our Central and Lakeshore operations.",
-      "By bridging domestic food supply with export-grade quality controls, our agricultural pillar creates dependable value for both commercial off-takers and surrounding farming communities.",
+    id: "civil-site-engineer",
+    title: "Civil & Structural Site Engineer",
+    subsidiary: "Kondani Construction & Tiyeni Ltd",
+    department: "Construction",
+    location: "Lilongwe & Blantyre",
+    type: "Full-time",
+    summary:
+      "Oversee site execution, structural quality assurance, and subcontractor coordination for commercial and residential developments.",
+    responsibilities: [
+      "Supervise daily civil works and engineering drawings compliance",
+      "Manage material scheduling, safety standards, and site inspections",
+      "Coordinate progress reporting with project stakeholders",
+    ],
+    requirements: [
+      "Bachelor's degree in Civil Engineering and registration with the Malawi Board of Engineers",
+      "4+ years supervising commercial or multi-unit residential construction sites",
+      "Proficiency in AutoCAD, project scheduling, and quantity surveying coordination",
+    ],
+    benefits: [
+      "Competitive remuneration with site travel allowance",
+      "Comprehensive health and safety insurance coverage",
+      "Career progression into Senior Project Management across group builds",
     ],
   },
   {
-    slug: "lilongwe-blantyre-commercial-corridors",
-    title: "Designing High-Growth Commercial & Residential Corridors in Lilongwe",
-    category: "Real Estate",
-    date: "October 10, 2025",
-    readTime: "4 min read",
-    author: "Kondani Editorial",
-    authorRole: "Kondani Real Estate",
-    image: "/images/hero-enterprise.jpg",
-    imageAlt: "Modern architectural glass headquarters overlooking green hills",
-    excerpt:
-      "Inside our joint approach between Kondani Real Estate and Kondani Construction & Tiyeni Ltd to deliver durable, energy-conscious commercial spaces.",
-    content: [
-      "Urban expansion in Lilongwe, Zomba, and Blantyre requires developments that balance architectural quality with long-term maintenance efficiency.",
-      "Because Kondani Real Estate collaborates directly with Kondani Construction & Tiyeni Ltd, our projects benefit from unified design-build accountability from feasibility through handover.",
-      "Every commercial and residential asset is engineered for natural light, structural longevity, and dependable utility resilience.",
+    id: "agronomy-irrigation-lead",
+    title: "Agronomy & Irrigation Operations Lead",
+    subsidiary: "Kondani Farms",
+    department: "Agriculture",
+    location: "Mangochi, Malawi",
+    type: "Full-time",
+    summary:
+      "Lead commercial crop planning, precision irrigation management, and post-harvest quality grading across our lakeshore farming operations.",
+    responsibilities: [
+      "Implement climate-resilient planting and soil health programs",
+      "Manage irrigation schedules and mechanized field teams",
+      "Ensure export-grade commodity storage and traceability",
+    ],
+    requirements: [
+      "Degree in Agronomy, Agricultural Engineering, or Crop Science",
+      "3+ years managing commercial irrigated farms or agribusiness operations",
+      "Experience with soil diagnostics, crop protection, and export quality standards",
+    ],
+    benefits: [
+      "On-site housing or housing allowance in Mangochi",
+      "Performance incentives tied to seasonal yield and quality benchmarks",
+      "Opportunities to lead regional agricultural expansion initiatives",
     ],
   },
   {
-    slug: "multisectoral-synergies-long-term-value",
-    title: "Why Purposeful Diversification Builds Resilient Holding Groups",
-    category: "Group News",
-    date: "September 22, 2025",
-    readTime: "3 min read",
-    author: "Group Executive Desk",
-    authorRole: "Kondani Holdings Group",
-    image: "/images/card-leadership.jpg",
-    imageAlt: "Kondani Holdings Group leadership reviewing strategic plans",
-    excerpt:
-      "How operating across six complementary sectors enables shared capital discipline, cross-sector execution, and steady growth across market cycles.",
-    content: [
-      "Single-sector businesses can be vulnerable to seasonal or macroeconomic swings. At Kondani Holdings Group, purposeful diversification is a deliberate strategic advantage.",
-      "Our six subsidiaries share institutional governance, fleet mobility via Kondani Car Hire, procurement reach via Kondani Tradings, and digital systems via Techgenius Systems Ltd.",
-      "This integrated ecosystem allows each company to stay focused on its core customers while drawing on the strength of the wider group.",
+    id: "commercial-property-manager",
+    title: "Commercial Property & Leasing Manager",
+    subsidiary: "Kondani Real Estate",
+    department: "Real Estate",
+    location: "Lilongwe, Malawi",
+    type: "Full-time",
+    summary:
+      "Manage commercial and residential portfolio assets, tenant relations, preventive maintenance, and new lease agreements.",
+    responsibilities: [
+      "Oversee tenant onboarding, renewals, and facility standards",
+      "Coordinate maintenance teams and annual asset budgets",
+      "Identify high-growth commercial corridor opportunities",
+    ],
+    requirements: [
+      "Degree in Real Estate, Estate Management, Business Administration, or related field",
+      "3+ years in commercial property management, leasing, or asset advisory",
+      "Strong financial reporting, lease negotiation, and client relationship skills",
+    ],
+    benefits: [
+      "Competitive base salary plus leasing performance commission",
+      "Medical cover and corporate mobility support",
+      "Direct exposure to group-wide real estate development projects",
+    ],
+  },
+  {
+    id: "fleet-operations-coordinator",
+    title: "Fleet Operations & Logistics Coordinator",
+    subsidiary: "Kondani Car Hire",
+    department: "Transportation",
+    location: "Blantyre, Malawi",
+    type: "Full-time",
+    summary:
+      "Coordinate corporate vehicle dispatches, preventive maintenance schedules, and executive client transfers across Malawi.",
+    responsibilities: [
+      "Manage daily fleet availability and chauffeur assignments",
+      "Track servicing intervals, safety checks, and compliance",
+      "Deliver responsive support for corporate and tourism clients",
+    ],
+    requirements: [
+      "Diploma or Degree in Logistics, Transport Management, or Business Operations",
+      "2+ years coordinating commercial vehicle fleets or corporate transport",
+      "Excellent organizational, communication, and fleet-tracking skills",
+    ],
+    benefits: [
+      "Competitive compensation and shift/standby allowances",
+      "Medical cover and group employee benefits",
+      "Growth pathway into Regional Fleet Operations Management",
     ],
   },
 ];

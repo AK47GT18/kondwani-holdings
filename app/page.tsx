@@ -1,20 +1,18 @@
-import { BlogSection } from "@/components/sections/BlogSection";
+import { CareersPreview } from "@/components/sections/CareersPreview";
 import { Footer } from "@/components/sections/Footer";
+import { GroupAdvantageSection } from "@/components/sections/GroupAdvantageSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { PortfolioSection } from "@/components/sections/PortfolioSection";
-import { PresenceSection } from "@/components/sections/PresenceSection";
 import { SiteCtaBanner } from "@/components/sections/SiteCtaBanner";
 import { ImageCard } from "@/components/ui/ImageCard";
-import { PillButton } from "@/components/ui/PillButton";
 import { StatCard } from "@/components/ui/StatCard";
 import { TabSection } from "@/components/ui/TabSection";
 import {
-  BLOG_POSTS,
+  CAREER_OPENINGS,
   COMPANY_TABS,
   HERO_SLIDES,
   HERO_STATS,
   NAV_LINKS,
-  PRESENCE_LOCATIONS,
   SITE_INFO,
   SUBSIDIARIES,
 } from "@/lib/kondani-data";
@@ -88,22 +86,15 @@ export default function Home() {
           items={SUBSIDIARIES}
         />
 
-        {/* Our Presence Summary */}
-        <PresenceSection
-          id="presence"
-          eyebrow="Our Presence"
-          title="Rooted in Malawi, growing regionally"
-          description="Kondani Holdings Group operates across Malawi's major cities and economic corridors, with strategic ambitions for regional expansion across Southern Africa."
-          locations={PRESENCE_LOCATIONS}
-        />
+        {/* Group Advantage & Stewardship Model */}
+        <GroupAdvantageSection id="advantage" />
 
-        {/* Blog & Insights Summary */}
-        <BlogSection
-          id="blog"
-          eyebrow="Insights & News"
-          title="Latest from Kondani Holdings Group"
-          posts={BLOG_POSTS.slice(0, 3)}
-          showViewAll
+        {/* Careers Summary */}
+        <CareersPreview
+          id="careers"
+          eyebrow="Careers at Kondani"
+          title="Open opportunities across our group"
+          openings={CAREER_OPENINGS.slice(0, 3)}
         />
 
         {/* Shared Site-Wide CTA Banner */}

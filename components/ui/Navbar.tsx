@@ -44,7 +44,7 @@ export function Navbar({
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const isSolid = variant === "solid" || scrolled;
+  const isSolid = variant === "solid" || scrolled || mobileOpen;
 
   const headerPositionClass =
     variant === "overlay" ? "fixed inset-x-0 top-0 z-50" : "sticky top-0 z-50";
@@ -113,60 +113,65 @@ export function Navbar({
           <PillButton
             variant={isSolid ? "primary" : "white"}
             href={primaryActionHref}
-            className="!min-h-0 px-3.5 py-1.5 text-sm"
+            className="!min-h-0 h-8 px-3.5 py-0 text-xs"
           >
             {primaryActionLabel}
           </PillButton>
         </div>
 
-        {/* Mobile menu button */}
+        {/* Mobile menu button — clean icon without outer container */}
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-drawer"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border transition-colors md:hidden ${
-            isSolid
-              ? "border-border-subtle bg-white text-foreground"
-              : "border-white/25 bg-white/10 text-white backdrop-blur-md"
+          className={`inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center transition-opacity hover:opacity-75 md:hidden ${
+            isSolid ? "text-foreground" : "text-white"
           }`}
         >
           {mobileOpen ? (
-            <LuX className="h-5 w-5" aria-hidden="true" />
+            <LuX className="h-6 w-6" aria-hidden="true" />
           ) : (
-            <LuMenu className="h-5 w-5" aria-hidden="true" />
+            <LuMenu className="h-6 w-6" aria-hidden="true" />
           )}
         </button>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Full-Width Matching White Mobile Drawer */}
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="mx-5 mb-4 rounded-2xl border border-border-subtle bg-white p-5 text-foreground shadow-lg md:hidden"
+          className="border-t border-border-subtle bg-white px-5 pb-6 pt-4 text-foreground shadow-lg md:hidden"
         >
-          <nav aria-label="Mobile" className="flex flex-col gap-2">
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-                  pathname === link.href
-                    ? "bg-purple-tint text-purple-brand"
-                    : "text-foreground hover:bg-purple-tint/50"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
+          <nav aria-label="Mobile" className="flex flex-col gap-1">
+            {links.map((link) => {
+              const isActive =
+                link.href === "/"
+                  ? pathname === "/"
+                  : pathname === link.href ||
+                    pathname.startsWith(`${link.href}/`);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                    isActive
+                      ? "bg-purple-tint font-semibold text-purple-brand"
+                      : "text-foreground hover:bg-purple-tint/50"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </nav>
           <div className="mt-4 border-t border-border-subtle pt-4">
             <PillButton
               variant="primary"
               href={primaryActionHref}
-              className="w-full"
+              className="!min-h-0 h-10 w-full text-sm"
             >
               {primaryActionLabel}
             </PillButton>

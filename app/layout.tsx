@@ -19,15 +19,23 @@ export const metadata: Metadata = {
   title: "Kondani Holdings Group | Building Futures Together",
   description:
     "A dynamic multisectoral holding company driving innovation, growth, and long-term value across six industries in Malawi and the wider region.",
+  icons: {
+    icon: "/images/kondani-logo.jpg",
+    apple: "/images/kondani-logo.jpg",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${plusJakarta.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-purple-brand selection:text-white">
+      <body
+        suppressHydrationWarning
+        className="min-h-full flex flex-col bg-background text-foreground selection:bg-purple-brand selection:text-white"
+      >
         {children}
       </body>
     </html>

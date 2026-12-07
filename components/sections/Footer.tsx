@@ -106,7 +106,7 @@ export function Footer({
                 { label: "Home", href: "/" },
                 { label: "About Us", href: "/about" },
                 { label: "Services", href: "/services" },
-                { label: "Blog & Insights", href: "/blog" },
+                { label: "Careers", href: "/careers" },
                 { label: "Contact Us", href: "/contact" },
               ].map((item) => (
                 <li key={item.href}>
@@ -191,22 +191,44 @@ export function Footer({
 
         {/* Bottom Legal Bar — Compact Bottom Padding */}
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/15 pt-6 text-xs text-[#dfd7ec] sm:flex-row sm:items-center">
-          <p>
-            © {copyrightYear} {brandName}. All rights reserved. | Lilongwe,
-            Malawi
-          </p>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <p>
+              © {copyrightYear} {brandName}. All rights reserved. | Lilongwe,
+              Malawi
+            </p>
+            <span aria-hidden="true" className="text-white/35">
+              ·
+            </span>
+            <p>
+              Developed by{" "}
+              <a
+                href="https://goldenhour265.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-white underline-offset-4 hover:underline"
+              >
+                Goldenhour
+              </a>
+            </p>
+          </div>
           <div className="flex flex-wrap items-center gap-5">
-            <Link href="/contact" className="transition-colors hover:text-white">
-              Privacy
+            <Link href="/privacy" className="transition-colors hover:text-white">
+              Privacy Policy
             </Link>
-            <Link href="/contact" className="transition-colors hover:text-white">
-              Terms
+            <Link href="/terms" className="transition-colors hover:text-white">
+              Terms &amp; Conditions
             </Link>
             <Link href="/about" className="transition-colors hover:text-white">
               Governance
             </Link>
-            <Link href="/contact" className="transition-colors hover:text-white">
+            <Link href="/careers" className="transition-colors hover:text-white">
               Careers
+            </Link>
+            <Link
+              href="/cms/login"
+              className="rounded-full border border-white/25 px-3 py-1 font-medium text-white transition-colors hover:bg-white hover:text-purple-deep"
+            >
+              CMS Login
             </Link>
           </div>
         </div>

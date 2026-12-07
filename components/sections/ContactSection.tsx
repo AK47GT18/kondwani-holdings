@@ -19,6 +19,13 @@ interface ContactSectionProps {
   overlap?: boolean;
 }
 
+interface FormErrors {
+  fullName?: string;
+  email?: string;
+  phone?: string;
+  message?: string;
+}
+
 const INTEREST_OPTIONS = [
   "Investment Opportunity",
   "Partnership",
@@ -43,11 +50,41 @@ export function ContactSection({
   overlap = false,
 }: ContactSectionProps) {
   const [submitted, setSubmitted] = useState(false);
+  const [errors, setErrors] = useState<FormErrors>({});
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+
+    const fullName = String(data.get("fullName") ?? "").trim();
+    const emailVal = String(data.get("email") ?? "").trim();
+    const phoneVal = String(data.get("phone") ?? "").trim();
+    const messageVal = String(data.get("message") ?? "").trim();
+
+    const nextErrors: FormErrors = {};
+    if (fullName.length < 2) {
+      nextErrors.fullName = "Please enter your full name (at least 2 characters).";
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+      nextErrors.email = "Please enter a valid email address.";
+    }
+    if (phoneVal && !/^[+\d\s()-]{7,20}$/.test(phoneVal)) {
+      nextErrors.phone = "Please enter a valid phone number.";
+    }
+    if (messageVal.length < 10) {
+      nextErrors.message = "Please enter a message of at least 10 characters.";
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      setSubmitted(false);
+      return;
+    }
+
+    setErrors({});
     setSubmitted(true);
-    event.currentTarget.reset();
+    form.reset();
   };
 
   return (
@@ -163,8 +200,9 @@ export function ContactSection({
               </div>
             </div>
 
-            {/* Right Panel: Send us a message */}
+            {/* Right Panel: Validated Form */}
             <form
+              noValidate
               onSubmit={handleSubmit}
               className="bg-white p-7 sm:p-10 lg:col-span-7"
             >
@@ -178,7 +216,7 @@ export function ContactSection({
                     htmlFor="contact-name"
                     className="block text-xs font-medium text-foreground"
                   >
-                    Name
+                    Name *
                   </label>
                   <input
                     id="contact-name"
@@ -187,8 +225,24 @@ export function ContactSection({
                     required
                     autoComplete="name"
                     placeholder="Full Name"
-                    className="mt-1.5 w-full rounded-xl border border-border-subtle bg-white px-4 py-2.5 text-sm text-foreground placeholder:text-muted/60 focus:border-purple-brand focus:outline-none"
+                    aria-invalid={Boolean(errors.fullName)}
+                    aria-describedby={
+                      errors.fullName ? "contact-name-err" : undefined
+                    }
+                    className={`mt-1.5 w-full rounded-xl border bg-white px-4 py-2.5 text-sm text-foreground placeholder:text-muted/60 focus:outline-none ${
+                      errors.fullName
+                        ? "border-red-600 focus:border-red-600"
+                        : "border-border-subtle focus:border-purple-brand"
+                    }`}
                   />
+                  {errors.fullName && (
+                    <p
+                      id="contact-name-err"
+                      className="mt-1 text-[11px] text-red-600"
+                    >
+                      {errors.fullName}
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -221,8 +275,24 @@ export function ContactSection({
                     type="tel"
                     autoComplete="tel"
                     placeholder="+265 ..."
-                    className="mt-1.5 w-full rounded-xl border border-border-subtle bg-white px-4 py-2.5 text-sm text-foreground placeholder:text-muted/60 focus:border-purple-brand focus:outline-none"
+                    aria-invalid={Boolean(errors.phone)}
+                    aria-describedby={
+                      errors.phone ? "contact-phone-err" : undefined
+                    }
+                    className={`mt-1.5 w-full rounded-xl border bg-white px-4 py-2.5 text-sm text-foreground placeholder:text-muted/60 focus:outline-none ${
+                      errors.phone
+                        ? "border-red-600 focus:border-red-600"
+                        : "border-border-subtle focus:border-purple-brand"
+                    }`}
                   />
+                  {errors.phone && (
+                    <p
+                      id="contact-phone-err"
+                      className="mt-1 text-[11px] text-red-600"
+                    >
+                      {errors.phone}
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -230,7 +300,7 @@ export function ContactSection({
                     htmlFor="contact-email"
                     className="block text-xs font-medium text-foreground"
                   >
-                    Email
+                    Email *
                   </label>
                   <input
                     id="contact-email"
@@ -239,8 +309,24 @@ export function ContactSection({
                     required
                     autoComplete="email"
                     placeholder="name@company.com"
-                    className="mt-1.5 w-full rounded-xl border border-border-subtle bg-white px-4 py-2.5 text-sm text-foreground placeholder:text-muted/60 focus:border-purple-brand focus:outline-none"
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={
+                      errors.email ? "contact-email-err" : undefined
+                    }
+                    className={`mt-1.5 w-full rounded-xl border bg-white px-4 py-2.5 text-sm text-foreground placeholder:text-muted/60 focus:outline-none ${
+                      errors.email
+                        ? "border-red-600 focus:border-red-600"
+                        : "border-border-subtle focus:border-purple-brand"
+                    }`}
                   />
+                  {errors.email && (
+                    <p
+                      id="contact-email-err"
+                      className="mt-1 text-[11px] text-red-600"
+                    >
+                      {errors.email}
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -270,7 +356,7 @@ export function ContactSection({
                   htmlFor="contact-message"
                   className="block text-xs font-medium text-foreground"
                 >
-                  Message
+                  Message *
                 </label>
                 <textarea
                   id="contact-message"
@@ -278,8 +364,24 @@ export function ContactSection({
                   rows={4}
                   required
                   placeholder="Tell us how we can collaborate..."
-                  className="mt-1.5 w-full resize-y rounded-xl border border-border-subtle bg-white px-4 py-2.5 text-sm text-foreground placeholder:text-muted/60 focus:border-purple-brand focus:outline-none"
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={
+                    errors.message ? "contact-message-err" : undefined
+                  }
+                  className={`mt-1.5 w-full resize-y rounded-xl border bg-white px-4 py-2.5 text-sm text-foreground placeholder:text-muted/60 focus:outline-none ${
+                    errors.message
+                      ? "border-red-600 focus:border-red-600"
+                      : "border-border-subtle focus:border-purple-brand"
+                  }`}
                 />
+                {errors.message && (
+                  <p
+                    id="contact-message-err"
+                    className="mt-1 text-[11px] text-red-600"
+                  >
+                    {errors.message}
+                  </p>
+                )}
               </div>
 
               <div className="mt-6">
@@ -294,7 +396,8 @@ export function ContactSection({
                     aria-live="polite"
                     className="mt-3 text-center text-xs font-medium text-purple-brand"
                   >
-                    Thank you — your enquiry has been recorded for our team.
+                    Thank you — your enquiry has been validated and recorded for
+                    our Lilongwe team.
                   </p>
                 )}
               </div>

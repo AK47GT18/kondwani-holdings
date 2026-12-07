@@ -1,13 +1,43 @@
 import type { Metadata } from "next";
-import { LuChevronDown } from "react-icons/lu";
-import { ServicesExplorer } from "@/components/sections/ServicesExplorer";
+import Image from "next/image";
+import type { IconType } from "react-icons";
+import {
+  LuBuilding2,
+  LuCar,
+  LuCheck,
+  LuChevronDown,
+  LuCpu,
+  LuHardHat,
+  LuMapPin,
+  LuPackage,
+  LuSprout,
+} from "react-icons/lu";
 import { SubpageLayout } from "@/components/sections/SubpageLayout";
+import { PillButton } from "@/components/ui/PillButton";
 import { SUBSIDIARIES } from "@/lib/kondani-data";
 
 export const metadata: Metadata = {
   title: "Services & Capabilities | Kondani Holdings Group",
   description:
     "Explore the specialized services offered across Kondani Holdings Group's six operating companies in technology, trade, real estate, transport, agriculture, and construction.",
+};
+
+const SECTOR_ICONS: Record<string, IconType> = {
+  Technology: LuCpu,
+  "General Trade": LuPackage,
+  "Real Estate": LuBuilding2,
+  Transportation: LuCar,
+  Agriculture: LuSprout,
+  Construction: LuHardHat,
+};
+
+const SECTOR_IMAGES: Record<string, string> = {
+  Technology: "/images/service-technology.jpg",
+  "General Trade": "/images/service-trade.jpg",
+  "Real Estate": "/images/service-realestate.jpg",
+  Transportation: "/images/service-carhire.jpg",
+  Agriculture: "/images/service-farms.jpg",
+  Construction: "/images/service-construction.jpg",
 };
 
 const DELIVERY_STEPS = [
@@ -43,7 +73,8 @@ const SERVICE_FAQS = [
       "We are headquartered in Lilongwe with active regional teams in Blantyre, Mzuzu, Zomba, and Mangochi, enabling rapid mobilization nationwide and across Southern Africa.",
   },
   {
-    question: "Do you work with public institutions, NGOs, and private enterprises?",
+    question:
+      "Do you work with public institutions, NGOs, and private enterprises?",
     answer:
       "Yes. All six operating companies maintain full regulatory, tax, and procurement compliance to serve government ministries, diplomatic missions, NGOs, and private corporations.",
   },
@@ -62,25 +93,129 @@ export default function ServicesPage() {
       heroImageSrc="/images/card-operations.jpg"
       heroImageAlt="Kondani Holdings Group industrial and technology operations"
     >
-      {/* 1. Interactive Hub-and-Spoke Sector Explorer */}
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24 lg:px-10">
-        <div className="mb-10 max-w-2xl">
-          <p className="inline-flex items-center gap-2 text-xs font-medium text-muted">
-            <span
-              aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-purple-brand"
-            />
-            <span>Capabilities Explorer</span>
-          </p>
-          <h2 className="mt-3 text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
-            Select a subsidiary to explore its capabilities
-          </h2>
-        </div>
+      {/* 1. Six Alternating Editorial Service Sections */}
+      <div className="divide-y divide-border-subtle">
+        {SUBSIDIARIES.map((service, index) => {
+          const Icon = SECTOR_ICONS[service.sector] ?? LuBuilding2;
+          const imageSrc =
+            SECTOR_IMAGES[service.sector] ?? "/images/card-operations.jpg";
+          const isReversed = index % 2 === 1;
 
-        <ServicesExplorer services={SUBSIDIARIES} />
-      </section>
+          return (
+            <section
+              id={service.slug}
+              key={service.slug}
+              className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24 lg:px-10"
+            >
+              <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+                {/* Editorial Photo Frame */}
+                <div
+                  className={`lg:col-span-5 ${
+                    isReversed ? "lg:order-2" : "lg:order-1"
+                  }`}
+                >
+                  <div className="relative aspect-[16/11] w-full overflow-hidden rounded-3xl shadow-md">
+                    <Image
+                      src={imageSrc}
+                      alt={`${service.name} — ${service.sector}`}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 42vw"
+                      className="object-cover"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-purple-deep/85 via-purple-deep/20 to-transparent"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+                      <p className="inline-flex items-center gap-2 text-xs font-medium text-[#dfd7ec]">
+                        <Icon className="h-4 w-4" aria-hidden="true" />
+                        <span>
+                          {service.number} · {service.sector}
+                        </span>
+                      </p>
+                      <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs text-white/85">
+                        <LuMapPin
+                          className="h-3.5 w-3.5 shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>Lilongwe, Blantyre, Mzuzu, Zomba &amp; Mangochi</span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
 
-      {/* 2. Architectural 3-Step Delivery Framework (No heavy boxes) */}
+                {/* High-Whitespace Capabilities Breakdown */}
+                <div
+                  className={`lg:col-span-7 ${
+                    isReversed ? "lg:order-1" : "lg:order-2"
+                  }`}
+                >
+                  <p className="font-mono text-xs font-semibold uppercase tracking-wider text-purple-brand">
+                    {service.number} — {service.sector}
+                  </p>
+                  <h2 className="mt-2 text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
+                    {service.name}
+                  </h2>
+                  <p className="mt-4 text-base leading-relaxed text-muted">
+                    {service.description}
+                  </p>
+
+                  <p className="mt-4 text-xs font-medium text-muted">
+                    Primary Clients:{" "}
+                    <span className="font-semibold text-foreground">
+                      {service.clientFocus}
+                    </span>
+                  </p>
+
+                  <div className="mt-8 grid grid-cols-1 gap-8 border-t border-border-subtle pt-8 sm:grid-cols-2">
+                    <div>
+                      <h3 className="text-xs font-semibold uppercase tracking-wider text-purple-brand">
+                        Core Capabilities
+                      </h3>
+                      <ul className="mt-3.5 space-y-2.5 text-sm text-foreground">
+                        {service.highlights.map((item) => (
+                          <li key={item} className="flex items-start gap-2.5">
+                            <LuCheck
+                              className="mt-1 h-4 w-4 shrink-0 text-purple-brand"
+                              aria-hidden="true"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div>
+                      <h3 className="text-xs font-semibold uppercase tracking-wider text-purple-brand">
+                        Key Deliverables
+                      </h3>
+                      <ul className="mt-3.5 space-y-2.5 text-sm text-muted">
+                        {service.deliverables.map((del) => (
+                          <li key={del} className="flex items-center gap-2.5">
+                            <span
+                              aria-hidden="true"
+                              className="h-1.5 w-1.5 rounded-full bg-purple-brand"
+                            />
+                            <span>{del}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="mt-8">
+                    <PillButton variant="primary" withArrow href="/contact">
+                      Request Proposal
+                    </PillButton>
+                  </div>
+                </div>
+              </div>
+            </section>
+          );
+        })}
+      </div>
+
+      {/* 2. Architectural 3-Step Delivery Framework */}
       <section className="border-t border-border-subtle bg-white py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-2xl">
