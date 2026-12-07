@@ -393,7 +393,7 @@ export function SiteSettingsPanel({
       <div className="mt-6 flex justify-end border-t border-border-subtle pt-5">
         <button
           type="submit"
-          className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-purple-brand px-6 py-2.5 text-xs font-semibold text-white hover:bg-purple-hover"
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-purple-brand px-4 py-1.5 text-xs font-medium text-white hover:bg-purple-hover"
         >
           <LuSave className="h-3.5 w-3.5" />
           <span>Save Site Settings</span>
@@ -457,7 +457,7 @@ export function UserManagementPanel({
         <button
           type="button"
           onClick={() => setInviteOpen(true)}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-purple-brand px-4 py-2 text-xs font-semibold text-white hover:bg-purple-hover"
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-purple-brand px-3.5 py-1.5 text-xs font-medium text-white hover:bg-purple-hover"
         >
           <LuPlus className="h-3.5 w-3.5" />
           <span>Invite User</span>

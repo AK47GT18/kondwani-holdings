@@ -411,9 +411,9 @@ export function CmsDashboard() {
                 setEditingItem(null);
                 setDrawerOpen(true);
               }}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-purple-brand px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-purple-hover"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-purple-brand px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-purple-hover"
             >
-              <LuPlus className="h-4 w-4" aria-hidden="true" />
+              <LuPlus className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Create New</span>
             </button>
 
@@ -651,9 +651,9 @@ export function CmsDashboard() {
                     <button
                       type="button"
                       onClick={handleExportApplicationsCsv}
-                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-white px-4 py-2 text-xs font-medium text-foreground hover:border-purple-brand hover:text-purple-brand"
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-white px-3 py-1.5 text-[11px] font-medium text-foreground hover:border-purple-brand hover:text-purple-brand"
                     >
-                      <LuDownload className="h-3.5 w-3.5" aria-hidden="true" />
+                      <LuDownload className="h-3 w-3" aria-hidden="true" />
                       <span>Export CSV</span>
                     </button>
                   </div>
@@ -726,9 +726,9 @@ export function CmsDashboard() {
                                 <button
                                   type="button"
                                   onClick={() => setSelectedApplication(app)}
-                                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-purple-tint px-3.5 py-1.5 text-xs font-semibold text-purple-brand transition-colors hover:bg-purple-brand hover:text-white"
+                                  className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-purple-tint px-3 py-1 text-[11px] font-medium text-purple-brand transition-colors hover:bg-purple-brand hover:text-white"
                                 >
-                                  <LuEye className="h-3.5 w-3.5" />
+                                  <LuEye className="h-3 w-3" />
                                   <span>View &amp; Download</span>
                                 </button>
                               </td>

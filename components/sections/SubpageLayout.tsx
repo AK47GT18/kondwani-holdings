@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Footer } from "@/components/sections/Footer";
 import { SiteCtaBanner } from "@/components/sections/SiteCtaBanner";
 import { SubpageHero } from "@/components/sections/SubpageHero";
+import { Reveal } from "@/components/ui/MotionPrimitives";
 import { Navbar } from "@/components/ui/Navbar";
 import { NAV_LINKS, SITE_INFO } from "@/lib/kondani-data";
 
@@ -50,7 +51,9 @@ export function SubpageLayout({
           paddedBottom={heroPaddedBottom}
         />
         {children}
-        <SiteCtaBanner />
+        <Reveal variant="pop">
+          <SiteCtaBanner />
+        </Reveal>
       </main>
 
       <Footer

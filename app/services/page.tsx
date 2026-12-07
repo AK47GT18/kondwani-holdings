@@ -13,6 +13,7 @@ import {
   LuSprout,
 } from "react-icons/lu";
 import { SubpageLayout } from "@/components/sections/SubpageLayout";
+import { Reveal } from "@/components/ui/MotionPrimitives";
 import { PillButton } from "@/components/ui/PillButton";
 import { SUBSIDIARIES } from "@/lib/kondani-data";
 
@@ -109,7 +110,8 @@ export default function ServicesPage() {
             >
               <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
                 {/* Editorial Photo Frame */}
-                <div
+                <Reveal
+                  variant={isReversed ? "right" : "left"}
                   className={`lg:col-span-5 ${
                     isReversed ? "lg:order-2" : "lg:order-1"
                   }`}
@@ -142,10 +144,11 @@ export default function ServicesPage() {
                       </p>
                     </div>
                   </div>
-                </div>
+                </Reveal>
 
                 {/* High-Whitespace Capabilities Breakdown */}
-                <div
+                <Reveal
+                  variant={isReversed ? "left" : "right"}
                   className={`lg:col-span-7 ${
                     isReversed ? "lg:order-1" : "lg:order-2"
                   }`}
@@ -208,7 +211,7 @@ export default function ServicesPage() {
                       Request Proposal
                     </PillButton>
                   </div>
-                </div>
+                </Reveal>
               </div>
             </section>
           );

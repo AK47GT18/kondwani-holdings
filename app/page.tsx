@@ -5,6 +5,7 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { PortfolioSection } from "@/components/sections/PortfolioSection";
 import { SiteCtaBanner } from "@/components/sections/SiteCtaBanner";
 import { ImageCard } from "@/components/ui/ImageCard";
+import { Reveal } from "@/components/ui/MotionPrimitives";
 import { StatCard } from "@/components/ui/StatCard";
 import { TabSection } from "@/components/ui/TabSection";
 import {
@@ -42,63 +43,81 @@ export default function Home() {
           id="about"
           className="mx-auto max-w-7xl bg-white px-5 py-16 sm:px-8 sm:py-24 lg:px-10"
         >
-          <TabSection
-            tabs={COMPANY_TABS}
-            ariaLabel="About Kondani Holdings Group"
-          />
+          <Reveal variant="up">
+            <TabSection
+              tabs={COMPANY_TABS}
+              ariaLabel="About Kondani Holdings Group"
+            />
+          </Reveal>
 
           <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            <ImageCard
-              src="/images/card-leadership.jpg"
-              alt="Kondani Holdings Group leadership reviewing strategic plans"
-            />
+            <Reveal variant="pop" delay={0}>
+              <ImageCard
+                src="/images/card-leadership.jpg"
+                alt="Kondani Holdings Group leadership reviewing strategic plans"
+              />
+            </Reveal>
 
-            <StatCard
-              value="6"
-              title="Subsidiary Companies"
-              description="Operating across technology, agriculture, real estate, construction, transportation, and general trade with majority group stewardship."
-              variant="neutral"
-              href="/services"
-            />
+            <Reveal variant="pop" delay={0.06}>
+              <StatCard
+                value="6"
+                title="Subsidiary Companies"
+                description="Operating across technology, agriculture, real estate, construction, transportation, and general trade with majority group stewardship."
+                variant="neutral"
+                href="/services"
+              />
+            </Reveal>
 
-            <ImageCard
-              src="/images/card-operations.jpg"
-              alt="Modern sustainable infrastructure and agricultural operations"
-            />
+            <Reveal variant="pop" delay={0.12}>
+              <ImageCard
+                src="/images/card-operations.jpg"
+                alt="Modern sustainable infrastructure and agricultural operations"
+              />
+            </Reveal>
 
-            <StatCard
-              value="100%"
-              title="Malawian Owned"
-              description="Rooted in Malawi with active operations across five regional hubs and a long-term ambition for Southern African expansion."
-              variant="purple"
-              href="/about"
-            />
+            <Reveal variant="pop" delay={0.18}>
+              <StatCard
+                value="100%"
+                title="Malawian Owned"
+                description="Rooted in Malawi with active operations across five regional hubs and a long-term ambition for Southern African expansion."
+                variant="purple"
+                href="/about"
+              />
+            </Reveal>
           </div>
         </section>
 
         {/* Six Pillars Services / Portfolio Summary */}
-        <PortfolioSection
-          id="services"
-          eyebrow="Our Services"
-          title="The six pillars of our group"
-          ctaLabel="Explore Services"
-          ctaHref="/services"
-          items={SUBSIDIARIES}
-        />
+        <Reveal variant="up">
+          <PortfolioSection
+            id="services"
+            eyebrow="Our Services"
+            title="The six pillars of our group"
+            ctaLabel="Explore Services"
+            ctaHref="/services"
+            items={SUBSIDIARIES}
+          />
+        </Reveal>
 
         {/* Group Advantage & Stewardship Model */}
-        <GroupAdvantageSection id="advantage" />
+        <Reveal variant="left">
+          <GroupAdvantageSection id="advantage" />
+        </Reveal>
 
         {/* Careers Summary */}
-        <CareersPreview
-          id="careers"
-          eyebrow="Careers at Kondani"
-          title="Open opportunities across our group"
-          openings={CAREER_OPENINGS.slice(0, 3)}
-        />
+        <Reveal variant="up">
+          <CareersPreview
+            id="careers"
+            eyebrow="Careers at Kondani"
+            title="Open opportunities across our group"
+            openings={CAREER_OPENINGS.slice(0, 3)}
+          />
+        </Reveal>
 
         {/* Shared Site-Wide CTA Banner */}
-        <SiteCtaBanner />
+        <Reveal variant="pop">
+          <SiteCtaBanner />
+        </Reveal>
       </main>
 
       <Footer

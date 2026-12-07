@@ -60,18 +60,18 @@ export function CmsConfirmModal({
       </h2>
       <p className="mt-2 text-sm leading-relaxed text-muted">{description}</p>
 
-      <div className="mt-6 flex items-center justify-end gap-3">
+      <div className="mt-6 flex items-center justify-end gap-2.5">
         <button
           type="button"
           onClick={onCancel}
-          className="cursor-pointer rounded-full border border-border-subtle bg-white px-4 py-2 text-xs font-medium text-foreground hover:border-purple-brand/45"
+          className="cursor-pointer rounded-full border border-border-subtle bg-white px-3.5 py-1.5 text-xs font-medium text-foreground hover:border-purple-brand/45"
         >
           Cancel
         </button>
         <button
           type="button"
           onClick={onConfirm}
-          className="cursor-pointer rounded-full bg-red-600 px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-red-700"
+          className="cursor-pointer rounded-full bg-red-600 px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-red-700"
         >
           Confirm Delete
         </button>

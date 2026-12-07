@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -124,13 +125,18 @@ export function CareersDirectory({ openings }: CareersDirectoryProps) {
             )}
           </button>
 
-          {/* Filter Pop-up Panel */}
-          {filterOpen && (
-            <div
-              role="dialog"
-              aria-label="Filter career openings"
-              className="absolute left-0 z-30 mt-2 w-72 rounded-2xl border border-border-subtle bg-white p-5 shadow-xl sm:left-auto sm:right-0 sm:w-80"
-            >
+          {/* Animated Filter Pop-up Panel */}
+          <AnimatePresence>
+            {filterOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: 8, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 6, scale: 0.97 }}
+                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                role="dialog"
+                aria-label="Filter career openings"
+                className="absolute left-0 z-30 mt-2 w-72 rounded-2xl border border-border-subtle bg-white p-5 shadow-xl sm:left-auto sm:right-0 sm:w-80"
+              >
               <div className="flex items-center justify-between border-b border-border-subtle pb-3">
                 <p className="text-xs font-semibold uppercase tracking-wider text-purple-brand">
                   Filter Openings
@@ -221,8 +227,9 @@ export function CareersDirectory({ openings }: CareersDirectoryProps) {
                   Apply ({filtered.length})
                 </button>
               </div>
-            </div>
+            </motion.div>
           )}
+          </AnimatePresence>
         </div>
       </div>
 

@@ -1,7 +1,7 @@
 "use client";
 
+import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
-import { useEffect, useState } from "react";
 import { Navbar, type NavLink } from "../ui/Navbar";
 import type { StatItem } from "./StatsStrip";
 
@@ -32,25 +32,13 @@ export function HeroSection({
   slides,
   stats = [],
 }: HeroSectionProps) {
-  const [activeSlide, setActiveSlide] = useState(0);
-  const current = slides[activeSlide] ?? slides[0];
+  const current = slides[0];
+  const prefersReduced = useReducedMotion();
 
-  useEffect(() => {
-    if (slides.length <= 1) return;
-    const prefersReducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) return;
-
-    const timer = window.setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % slides.length);
-    }, 5000);
-
-    return () => window.clearInterval(timer);
-  }, [slides.length]);
+  if (!current) return null;
 
   return (
-    <section className="relative flex min-h-[640px] w-full flex-col justify-end overflow-hidden bg-purple-deep text-white lg:min-h-[700px]">
+    <section className="relative flex min-h-screen min-h-[100dvh] w-full flex-col justify-end overflow-hidden bg-purple-deep text-white">
       {/* Background LCP Image */}
       <Image
         src={imageSrc}
@@ -62,7 +50,7 @@ export function HeroSection({
         className="object-cover object-center"
       />
 
-      {/* Smooth Bottom-to-Top Gradient Scrim so text & stats blend into the image */}
+      {/* Smooth Bottom-to-Top Gradient Scrim */}
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-gradient-to-t from-purple-deep/95 via-purple-deep/45 to-purple-deep/25"
@@ -77,9 +65,14 @@ export function HeroSection({
         variant="overlay"
       />
 
-      {/* Lower-Third Blended Editorial Content */}
+      {/* Lower-Third Blended Editorial Content (Static Text, Subtle Entrance) */}
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-10 pt-36 sm:px-8 sm:pb-12 lg:px-10">
-        <div key={activeSlide} className="animate-fade-up max-w-4xl">
+        <motion.div
+          initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-4xl"
+        >
           <p className="inline-flex items-center gap-2 text-xs font-medium tracking-wide text-white/85">
             <span
               aria-hidden="true"
@@ -90,11 +83,16 @@ export function HeroSection({
           <h1 className="mt-3 text-4xl font-medium leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
             {current.headline}
           </h1>
-        </div>
+        </motion.div>
 
         {/* Seamless Blended Stats Row at Bottom of Hero Image */}
         {stats.length > 0 && (
-          <dl className="mt-10 grid grid-cols-2 gap-6 pt-4 sm:grid-cols-4">
+          <motion.dl
+            initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-10 grid grid-cols-2 gap-6 pt-4 sm:grid-cols-4"
+          >
             {stats.map((stat) => (
               <div
                 key={stat.label}
@@ -108,7 +106,7 @@ export function HeroSection({
                 </dt>
               </div>
             ))}
-          </dl>
+          </motion.dl>
         )}
       </div>
     </section>

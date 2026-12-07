@@ -11,12 +11,15 @@ import {
   LuTrendingUp,
 } from "react-icons/lu";
 import { GroupAdvantageSection } from "@/components/sections/GroupAdvantageSection";
+import { MalawiMapSection } from "@/components/sections/MalawiMapSection";
 import { SubpageLayout } from "@/components/sections/SubpageLayout";
+import { Reveal } from "@/components/ui/MotionPrimitives";
 import { PillButton } from "@/components/ui/PillButton";
 import {
   CORE_VALUES,
   FEATURED_PROJECTS,
   HERO_STATS,
+  PRESENCE_LOCATIONS,
 } from "@/lib/kondani-data";
 
 export const metadata: Metadata = {
@@ -268,8 +271,15 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 5. Group Advantage */}
-      <GroupAdvantageSection id="advantage" />
+      {/* 5. Interactive Full Malawi Map */}
+      <Reveal variant="up">
+        <MalawiMapSection locations={PRESENCE_LOCATIONS} />
+      </Reveal>
+
+      {/* 6. Group Advantage */}
+      <Reveal variant="left">
+        <GroupAdvantageSection id="advantage" />
+      </Reveal>
     </SubpageLayout>
   );
 }

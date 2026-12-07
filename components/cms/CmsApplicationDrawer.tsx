@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import {
   LuDownload,
@@ -36,10 +37,9 @@ export function CmsApplicationDrawer({
 }: CmsApplicationDrawerProps) {
   const [previewDoc, setPreviewDoc] = useState<string | null>(null);
 
-  if (!application) return null;
-
-  const buildDocContent = (docName: string) =>
-    [
+  const buildDocContent = (docName: string) => {
+    if (!application) return "";
+    return [
       `KONDANI HOLDINGS GROUP — CANDIDATE DOCUMENT`,
       `==========================================`,
       `Document: ${docName}`,
@@ -53,8 +53,10 @@ export function CmsApplicationDrawer({
       ``,
       `[Static CMS Preview Document — Ready for Backend Storage Integration]`,
     ].join("\n");
+  };
 
   const handleDownloadAll = () => {
+    if (!application) return;
     const combined = application.documents
       .map((doc) => buildDocContent(doc))
       .join("\n\n------------------------------------------\n\n");
@@ -65,13 +67,25 @@ export function CmsApplicationDrawer({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-purple-deep/45 backdrop-blur-xs">
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="app-drawer-title"
-        className="flex h-full w-full max-w-lg flex-col bg-white shadow-2xl"
-      >
+    <AnimatePresence>
+      {application && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          className="fixed inset-0 z-50 flex justify-end bg-purple-deep/45 backdrop-blur-xs"
+        >
+          <motion.div
+            initial={{ x: "100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "100%" }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="app-drawer-title"
+            className="flex h-full w-full max-w-lg flex-col bg-white shadow-2xl"
+          >
         {/* Header */}
         <div className="flex items-start justify-between gap-4 border-b border-border-subtle px-6 py-5">
           <div>
@@ -242,20 +256,22 @@ export function CmsApplicationDrawer({
               setPreviewDoc(null);
               onClose();
             }}
-            className="cursor-pointer rounded-full border border-border-subtle px-4 py-2 text-xs font-medium text-foreground"
+            className="cursor-pointer rounded-full border border-border-subtle px-3.5 py-1.5 text-xs font-medium text-foreground"
           >
             Close
           </button>
           <button
             type="button"
             onClick={handleDownloadAll}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-purple-brand px-5 py-2 text-xs font-semibold text-white hover:bg-purple-hover"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-purple-brand px-4 py-1.5 text-xs font-medium text-white hover:bg-purple-hover"
           >
             <LuDownload className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Download Full Pack</span>
           </button>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
