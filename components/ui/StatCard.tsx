@@ -1,0 +1,73 @@
+import Link from "next/link";
+import { LuArrowUpRight } from "react-icons/lu";
+
+export type StatCardVariant = "neutral" | "purple";
+
+interface StatCardProps {
+  value: string;
+  title: string;
+  description: string;
+  href?: string;
+  variant?: StatCardVariant;
+  className?: string;
+}
+
+export function StatCard({
+  value,
+  title,
+  description,
+  href = "/services",
+  variant = "neutral",
+  className = "",
+}: StatCardProps) {
+  const isPurple = variant === "purple";
+
+  return (
+    <article
+      className={`group relative flex min-h-[260px] flex-col justify-between rounded-2xl p-6 transition-all duration-200 ${
+        isPurple
+          ? "bg-purple-brand text-white shadow-sm hover:bg-purple-hover"
+          : "border border-border-subtle bg-white text-foreground hover:border-purple-brand/40"
+      } ${className}`}
+    >
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <p
+            className={`text-4xl font-semibold tracking-tight sm:text-[2.6rem] ${
+              isPurple ? "text-white" : "text-purple-brand"
+            }`}
+          >
+            {value}
+          </p>
+          <h3
+            className={`mt-2 text-sm font-semibold tracking-tight ${
+              isPurple ? "text-white" : "text-foreground"
+            }`}
+          >
+            {title}
+          </h3>
+        </div>
+
+        <Link
+          href={href}
+          aria-label={`Explore ${title}`}
+          className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 ${
+            isPurple
+              ? "bg-white text-purple-brand"
+              : "bg-purple-brand text-white"
+          }`}
+        >
+          <LuArrowUpRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+      </div>
+
+      <p
+        className={`mt-6 text-xs leading-relaxed sm:text-[13px] ${
+          isPurple ? "text-[#dfd7ec]" : "text-muted"
+        }`}
+      >
+        {description}
+      </p>
+    </article>
+  );
+}
