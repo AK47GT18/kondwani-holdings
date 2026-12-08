@@ -9,6 +9,7 @@ import {
   FaXTwitter,
 } from "react-icons/fa6";
 import { LuTrafficCone } from "react-icons/lu";
+import { CurrentYear } from "../ui/CurrentYear";
 
 interface StatusPageViewProps {
   code?: string;
@@ -161,7 +162,7 @@ export function StatusPageView({
 
       {/* Subtle Bottom Credit */}
       <p className="text-[11px] text-muted">
-        © 2026 Kondani Holdings Group · Developed by{" "}
+        © <CurrentYear /> Kondani Holdings Group · Developed by{" "}
         <a
           href="https://goldenhour265.com"
           target="_blank"

@@ -7,6 +7,7 @@ import {
   FaXTwitter,
 } from "react-icons/fa6";
 import { LuClock, LuMail, LuMapPin, LuPhone } from "react-icons/lu";
+import { CurrentYear } from "../ui/CurrentYear";
 
 interface FooterProps {
   brandName: string;
@@ -16,7 +17,6 @@ interface FooterProps {
   phone: string;
   address: string;
   hours: string;
-  copyrightYear?: number;
 }
 
 const SUBSIDIARY_NAMES = [
@@ -43,7 +43,6 @@ export function Footer({
   phone,
   address,
   hours,
-  copyrightYear = 2026,
 }: FooterProps) {
   return (
     <footer className="relative overflow-hidden bg-purple-deep text-white">
@@ -193,7 +192,7 @@ export function Footer({
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/15 pt-6 text-xs text-[#dfd7ec] sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <p>
-              © {copyrightYear} {brandName}. All rights reserved. | Lilongwe,
+              © <CurrentYear /> {brandName}. All rights reserved. | Lilongwe,
               Malawi
             </p>
             <span aria-hidden="true" className="text-white/35">

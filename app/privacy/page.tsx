@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SubpageLayout } from "@/components/sections/SubpageLayout";
+import { CurrentYear } from "@/components/ui/CurrentYear";
 import { SITE_INFO } from "@/lib/kondani-data";
 
 export const metadata: Metadata = {
@@ -51,7 +52,7 @@ export default function PrivacyPage() {
     >
       <section className="mx-auto max-w-4xl px-5 py-16 sm:px-8 sm:py-24">
         <p className="text-xs font-medium text-muted">
-          Last updated: December 2026 · Lilongwe, Malawi
+          Last updated: December <CurrentYear /> · Lilongwe, Malawi
         </p>
 
         <div className="mt-10 divide-y divide-border-subtle border-y border-border-subtle">
