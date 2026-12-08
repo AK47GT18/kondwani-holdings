@@ -43,7 +43,7 @@ export function Footer({
   phone,
   address,
   hours,
-  copyrightYear = 2025,
+  copyrightYear = 2026,
 }: FooterProps) {
   return (
     <footer className="relative overflow-hidden bg-purple-deep text-white">

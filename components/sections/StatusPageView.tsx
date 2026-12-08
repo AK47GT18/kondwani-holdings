@@ -161,7 +161,7 @@ export function StatusPageView({
 
       {/* Subtle Bottom Credit */}
       <p className="text-[11px] text-muted">
-        © 2025 Kondani Holdings Group · Developed by{" "}
+        © 2026 Kondani Holdings Group · Developed by{" "}
         <a
           href="https://goldenhour265.com"
           target="_blank"

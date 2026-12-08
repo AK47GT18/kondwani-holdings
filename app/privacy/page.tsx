@@ -51,7 +51,7 @@ export default function PrivacyPage() {
     >
       <section className="mx-auto max-w-4xl px-5 py-16 sm:px-8 sm:py-24">
         <p className="text-xs font-medium text-muted">
-          Last updated: December 2025 · Lilongwe, Malawi
+          Last updated: December 2026 · Lilongwe, Malawi
         </p>
 
         <div className="mt-10 divide-y divide-border-subtle border-y border-border-subtle">

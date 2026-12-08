@@ -45,7 +45,7 @@ async function CareerDetailContent({
       heroImageSrc="/images/card-leadership.jpg"
       heroImageAlt={`${role.title} at ${role.subsidiary}`}
     >
-      <section className="mx-auto max-w-4xl px-5 py-14 sm:px-8 sm:py-20">
+      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:px-10">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/careers"
@@ -115,7 +115,7 @@ function CareerDetailFallback() {
   return (
     <div className="flex min-h-screen flex-col bg-white">
       <div className="h-[380px] w-full bg-purple-deep sm:h-[430px]" />
-      <div className="mx-auto w-full max-w-4xl flex-1 px-5 py-16 sm:px-8">
+      <div className="mx-auto w-full max-w-7xl flex-1 px-5 py-16 sm:px-8 lg:px-10">
         <div className="h-6 w-36 rounded bg-purple-tint" />
         <div className="mt-6 h-8 w-2/3 rounded bg-purple-tint" />
         <div className="mt-4 h-4 w-full rounded bg-purple-tint/60" />
