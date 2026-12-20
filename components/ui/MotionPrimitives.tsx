@@ -5,8 +5,6 @@ import {
   motion,
   useInView,
   useReducedMotion,
-  useScroll,
-  useSpring,
 } from "framer-motion";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
@@ -31,13 +29,13 @@ const VARIANT_HIDDEN: Record<
   RevealVariant,
   { opacity: number; x?: number; y?: number; scale?: number; filter?: string }
 > = {
-  up: { opacity: 0, y: 20 },
-  down: { opacity: 0, y: -20 },
-  left: { opacity: 0, x: -24 },
-  right: { opacity: 0, x: 24 },
-  pop: { opacity: 0, y: 12, scale: 0.96 },
+  up: { opacity: 0, y: 14 },
+  down: { opacity: 0, y: -14 },
+  left: { opacity: 0, x: -16 },
+  right: { opacity: 0, x: 16 },
+  pop: { opacity: 0, y: 8, scale: 0.97 },
   fade: { opacity: 0 },
-  blur: { opacity: 0, y: 12, filter: "blur(6px)" },
+  blur: { opacity: 0, y: 8, filter: "blur(4px)" },
 };
 
 const VARIANT_VISIBLE = {
@@ -52,7 +50,7 @@ export function Reveal({
   children,
   variant = "up",
   delay = 0,
-  duration = 0.5,
+  duration = 0.28,
   className = "",
 }: RevealProps) {
   const prefersReduced = useReducedMotion();
@@ -65,7 +63,7 @@ export function Reveal({
     <motion.div
       initial={VARIANT_HIDDEN[variant]}
       whileInView={VARIANT_VISIBLE}
-      viewport={{ once: false, amount: 0.05, margin: "100px 0px 100px 0px" }}
+      viewport={{ once: false, amount: 0.04, margin: "160px 0px 160px 0px" }}
       transition={{ duration, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
@@ -91,19 +89,19 @@ export function CurtainReveal({
     return <div className={className}>{children}</div>;
   }
 
-  const initialClip =
+  const initial =
     direction === "left"
-      ? "inset(0 100% 0 0)"
+      ? { opacity: 0, x: -16, scale: 0.98 }
       : direction === "right"
-        ? "inset(0 0 0 100%)"
-        : "inset(100% 0 0 0)";
+        ? { opacity: 0, x: 16, scale: 0.98 }
+        : { opacity: 0, y: 14, scale: 0.98 };
 
   return (
     <motion.div
-      initial={{ opacity: 0.4, clipPath: initialClip }}
-      whileInView={{ opacity: 1, clipPath: "inset(0 0% 0 0)" }}
-      viewport={{ once: false, amount: 0.05, margin: "100px 0px 100px 0px" }}
-      transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
+      initial={initial}
+      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+      viewport={{ once: false, amount: 0.04, margin: "160px 0px 160px 0px" }}
+      transition={{ duration: 0.3, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}
@@ -113,7 +111,7 @@ export function CurtainReveal({
 
 export function StaggerGrid({
   children,
-  stagger = 0.08,
+  stagger = 0.05,
   className = "",
 }: {
   children: ReactNode;
@@ -130,7 +128,7 @@ export function StaggerGrid({
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: false, amount: 0.05, margin: "100px 0px 100px 0px" }}
+      viewport={{ once: false, amount: 0.04, margin: "160px 0px 160px 0px" }}
       variants={{
         hidden: {},
         visible: {
@@ -162,11 +160,11 @@ export function StaggerItem({
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 16 },
+        hidden: { opacity: 0, y: 12 },
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+          transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] },
         },
       }}
       className={className}
@@ -203,7 +201,7 @@ export function HoverLift({
 
 export function CountUp({
   value,
-  duration = 1.2,
+  duration = 0.85,
 }: {
   value: string;
   duration?: number;
@@ -211,7 +209,7 @@ export function CountUp({
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, {
     once: false,
-    margin: "80px 0px 80px 0px",
+    margin: "120px 0px 120px 0px",
   });
   const prefersReduced = useReducedMotion();
 
@@ -245,24 +243,4 @@ export function CountUp({
   }, [isInView, targetNum, prefix, suffix, duration, prefersReduced, value]);
 
   return <span ref={ref}>{display}</span>;
-}
-
-export function ScrollProgressBar() {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 200,
-    damping: 30,
-    restDelta: 0.001,
-  });
-  const prefersReduced = useReducedMotion();
-
-  if (prefersReduced) return null;
-
-  return (
-    <motion.div
-      aria-hidden="true"
-      style={{ scaleX }}
-      className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-purple-brand via-[#7b4bb7] to-purple-brand"
-    />
-  );
 }

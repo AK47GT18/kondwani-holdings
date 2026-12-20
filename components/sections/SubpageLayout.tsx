@@ -3,7 +3,7 @@ import { Footer } from "@/components/sections/Footer";
 import { SiteCtaBanner } from "@/components/sections/SiteCtaBanner";
 import { SubpageHero } from "@/components/sections/SubpageHero";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
-import { Reveal, ScrollProgressBar } from "@/components/ui/MotionPrimitives";
+import { Reveal } from "@/components/ui/MotionPrimitives";
 import { Navbar } from "@/components/ui/Navbar";
 import { NAV_LINKS, SITE_INFO } from "@/lib/kondani-data";
 
@@ -26,7 +26,6 @@ export function SubpageLayout({
 }: SubpageLayoutProps) {
   return (
     <div className="flex min-h-screen flex-col bg-white text-foreground">
-      <ScrollProgressBar />
       <a
         href="#main-content"
         className="visually-hidden fixed left-4 top-4 z-50 rounded-full bg-purple-brand px-4 py-2 text-xs font-medium text-white shadow-lg"
