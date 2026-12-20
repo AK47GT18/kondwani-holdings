@@ -1,12 +1,14 @@
 "use client";
 
 import {
+  animate,
   motion,
+  useInView,
   useReducedMotion,
   useScroll,
   useSpring,
 } from "framer-motion";
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 export type RevealVariant =
   | "up"
@@ -63,8 +65,45 @@ export function Reveal({
     <motion.div
       initial={VARIANT_HIDDEN[variant]}
       whileInView={VARIANT_VISIBLE}
-      viewport={{ once: false, amount: 0.12 }}
+      viewport={{ once: false, amount: 0.05, margin: "100px 0px 100px 0px" }}
       transition={{ duration, delay, ease: [0.22, 1, 0.36, 1] }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function CurtainReveal({
+  children,
+  direction = "left",
+  delay = 0,
+  className = "",
+}: {
+  children: ReactNode;
+  direction?: "left" | "right" | "up";
+  delay?: number;
+  className?: string;
+}) {
+  const prefersReduced = useReducedMotion();
+
+  if (prefersReduced) {
+    return <div className={className}>{children}</div>;
+  }
+
+  const initialClip =
+    direction === "left"
+      ? "inset(0 100% 0 0)"
+      : direction === "right"
+        ? "inset(0 0 0 100%)"
+        : "inset(100% 0 0 0)";
+
+  return (
+    <motion.div
+      initial={{ opacity: 0.4, clipPath: initialClip }}
+      whileInView={{ opacity: 1, clipPath: "inset(0 0% 0 0)" }}
+      viewport={{ once: false, amount: 0.05, margin: "100px 0px 100px 0px" }}
+      transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}
@@ -91,7 +130,7 @@ export function StaggerGrid({
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: false, amount: 0.1 }}
+      viewport={{ once: false, amount: 0.05, margin: "100px 0px 100px 0px" }}
       variants={{
         hidden: {},
         visible: {
@@ -160,6 +199,52 @@ export function HoverLift({
       {children}
     </motion.div>
   );
+}
+
+export function CountUp({
+  value,
+  duration = 1.2,
+}: {
+  value: string;
+  duration?: number;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(ref, {
+    once: false,
+    margin: "80px 0px 80px 0px",
+  });
+  const prefersReduced = useReducedMotion();
+
+  const match = value.match(/^([^\d]*)(\d+)(.*)$/);
+  const prefix = match?.[1] ?? "";
+  const targetNum = match ? Number.parseInt(match[2], 10) : null;
+  const suffix = match?.[3] ?? "";
+
+  const [display, setDisplay] = useState<string>(value);
+
+  useEffect(() => {
+    if (prefersReduced || targetNum === null) {
+      setDisplay(value);
+      return;
+    }
+
+    if (!isInView) {
+      setDisplay(`${prefix}0${suffix}`);
+      return;
+    }
+
+    const controls = animate(0, targetNum, {
+      duration,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: (latest) => {
+        setDisplay(`${prefix}${Math.round(latest)}${suffix}`);
+      },
+    });
+
+    return () => controls.stop();
+  }, [isInView, targetNum, prefix, suffix, duration, prefersReduced, value]);
+
+  return <span ref={ref}>{display}</span>;
 }
 
 export function ScrollProgressBar() {

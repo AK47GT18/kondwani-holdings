@@ -82,17 +82,25 @@ export function TabSection({
               onKeyDown={(e) => handleKeyDown(e, index)}
               className={`relative inline-flex min-h-[40px] shrink-0 cursor-pointer items-center gap-2 rounded-full border px-5 py-2 text-xs font-medium tracking-tight transition-colors duration-200 ${
                 isSelected
-                  ? "border-purple-brand bg-purple-brand text-white"
+                  ? "border-purple-brand text-white"
                   : "border-border-subtle bg-white text-foreground hover:border-purple-brand/40 hover:bg-purple-tint/40"
               }`}
             >
               {isSelected && (
-                <span
+                <motion.span
+                  layoutId={`${baseId}-active-pill`}
+                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
                   aria-hidden="true"
-                  className="h-1.5 w-1.5 rounded-full bg-white"
+                  className="absolute inset-0 rounded-full bg-purple-brand"
                 />
               )}
-              <span>{tab.label}</span>
+              {isSelected && (
+                <span
+                  aria-hidden="true"
+                  className="relative z-10 h-1.5 w-1.5 rounded-full bg-white"
+                />
+              )}
+              <span className="relative z-10">{tab.label}</span>
             </button>
           );
         })}

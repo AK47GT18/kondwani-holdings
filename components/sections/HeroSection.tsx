@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
+import { CountUp } from "../ui/MotionPrimitives";
 import { Navbar, type NavLink } from "../ui/Navbar";
 import type { StatItem } from "./StatsStrip";
 
@@ -99,7 +100,7 @@ export function HeroSection({
                 className="flex items-baseline gap-3 sm:flex-col sm:gap-1"
               >
                 <dd className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-                  {stat.value}
+                  <CountUp value={stat.value} />
                 </dd>
                 <dt className="text-xs font-medium text-white/75">
                   {stat.label}

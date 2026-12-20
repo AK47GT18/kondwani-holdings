@@ -13,7 +13,14 @@ import {
 import { GroupAdvantageSection } from "@/components/sections/GroupAdvantageSection";
 import { MalawiMapSection } from "@/components/sections/MalawiMapSection";
 import { SubpageLayout } from "@/components/sections/SubpageLayout";
-import { Reveal } from "@/components/ui/MotionPrimitives";
+import {
+  CountUp,
+  CurtainReveal,
+  HoverLift,
+  Reveal,
+  StaggerGrid,
+  StaggerItem,
+} from "@/components/ui/MotionPrimitives";
 import { PillButton } from "@/components/ui/PillButton";
 import {
   CORE_VALUES,
@@ -70,7 +77,7 @@ export default function AboutPage() {
               {HERO_STATS.map((stat) => (
                 <div key={stat.label}>
                   <dd className="text-2xl font-semibold tracking-tight text-purple-brand sm:text-3xl">
-                    {stat.value}
+                    <CountUp value={stat.value} />
                   </dd>
                   <dt className="mt-1 text-xs font-medium text-muted">
                     {stat.label}
@@ -80,27 +87,31 @@ export default function AboutPage() {
             </dl>
           </Reveal>
 
-          {/* Editorial Dual-Photo Composition */}
-          <Reveal variant="right" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-6">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-border-subtle">
-              <Image
-                src="/images/card-leadership.jpg"
-                alt="Kondani Holdings Group executive strategy session"
-                fill
-                sizes="(max-width: 1024px) 50vw, 25vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-border-subtle sm:mt-8">
-              <Image
-                src="/images/card-operations.jpg"
-                alt="Kondani Holdings Group infrastructure and commercial operations"
-                fill
-                sizes="(max-width: 1024px) 50vw, 25vw"
-                className="object-cover"
-              />
-            </div>
-          </Reveal>
+          {/* Editorial Dual-Photo Composition with Curtain Reveal */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-6">
+            <CurtainReveal direction="left">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-border-subtle">
+                <Image
+                  src="/images/card-leadership.jpg"
+                  alt="Kondani Holdings Group executive strategy session"
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 25vw"
+                  className="object-cover"
+                />
+              </div>
+            </CurtainReveal>
+            <CurtainReveal direction="right" delay={0.1}>
+              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-border-subtle sm:mt-8">
+                <Image
+                  src="/images/card-operations.jpg"
+                  alt="Kondani Holdings Group infrastructure and commercial operations"
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 25vw"
+                  className="object-cover"
+                />
+              </div>
+            </CurtainReveal>
+          </div>
         </div>
       </section>
 
@@ -171,12 +182,11 @@ export default function AboutPage() {
           </PillButton>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <StaggerGrid className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
           {FEATURED_PROJECTS.map((project) => (
-            <article
-              key={project.title}
-              className="group overflow-hidden rounded-2xl border border-border-subtle bg-white transition-colors hover:border-purple-brand/45"
-            >
+            <StaggerItem key={project.title}>
+              <HoverLift className="h-full">
+                <article className="group h-full overflow-hidden rounded-2xl border border-border-subtle bg-white transition-colors hover:border-purple-brand/45">
               <div className="relative aspect-[16/9] w-full overflow-hidden">
                 <Image
                   src={project.image}
@@ -203,9 +213,11 @@ export default function AboutPage() {
                   {project.description}
                 </p>
               </div>
-            </article>
+                </article>
+              </HoverLift>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGrid>
       </section>
 
       {/* 4. How We Operate — Asymmetric Editorial Layout */}

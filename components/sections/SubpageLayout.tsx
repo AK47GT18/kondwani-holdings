@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Footer } from "@/components/sections/Footer";
 import { SiteCtaBanner } from "@/components/sections/SiteCtaBanner";
 import { SubpageHero } from "@/components/sections/SubpageHero";
+import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { Reveal, ScrollProgressBar } from "@/components/ui/MotionPrimitives";
 import { Navbar } from "@/components/ui/Navbar";
 import { NAV_LINKS, SITE_INFO } from "@/lib/kondani-data";
@@ -66,6 +67,8 @@ export function SubpageLayout({
         phone={SITE_INFO.phone}
         hours={SITE_INFO.hours}
       />
+
+      <BackToTopButton />
     </div>
   );
 }

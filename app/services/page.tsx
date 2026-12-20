@@ -13,7 +13,12 @@ import {
   LuSprout,
 } from "react-icons/lu";
 import { SubpageLayout } from "@/components/sections/SubpageLayout";
-import { Reveal } from "@/components/ui/MotionPrimitives";
+import {
+  CurtainReveal,
+  Reveal,
+  StaggerGrid,
+  StaggerItem,
+} from "@/components/ui/MotionPrimitives";
 import { PillButton } from "@/components/ui/PillButton";
 import { SUBSIDIARIES } from "@/lib/kondani-data";
 
@@ -109,9 +114,9 @@ export default function ServicesPage() {
               className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24 lg:px-10"
             >
               <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-                {/* Editorial Photo Frame */}
-                <Reveal
-                  variant={isReversed ? "right" : "left"}
+                {/* Editorial Photo Frame with Curtain Reveal */}
+                <CurtainReveal
+                  direction={isReversed ? "right" : "left"}
                   className={`lg:col-span-5 ${
                     isReversed ? "lg:order-2" : "lg:order-1"
                   }`}
@@ -144,7 +149,7 @@ export default function ServicesPage() {
                       </p>
                     </div>
                   </div>
-                </Reveal>
+                </CurtainReveal>
 
                 {/* High-Whitespace Capabilities Breakdown */}
                 <Reveal
@@ -234,9 +239,9 @@ export default function ServicesPage() {
             </h2>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-3">
+          <StaggerGrid className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-3">
             {DELIVERY_STEPS.map((item) => (
-              <div
+              <StaggerItem
                 key={item.step}
                 className="border-t-2 border-purple-brand pt-6"
               >
@@ -249,9 +254,9 @@ export default function ServicesPage() {
                 <p className="mt-2.5 text-sm leading-relaxed text-muted">
                   {item.description}
                 </p>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 

@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
+import { StaggerGrid, StaggerItem } from "../ui/MotionPrimitives";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   LuArrowRight,
@@ -252,13 +253,13 @@ export function CareersDirectory({ openings }: CareersDirectoryProps) {
           </button>
         </div>
       ) : (
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <StaggerGrid className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((role) => (
-            <Link
-              key={role.id}
-              href={`/careers/${role.id}`}
-              className="group flex flex-col justify-between rounded-2xl bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
-            >
+            <StaggerItem key={role.id}>
+              <Link
+                href={`/careers/${role.id}`}
+                className="group flex h-full flex-col justify-between rounded-2xl bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
+              >
               <div>
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="font-semibold text-purple-brand">
@@ -293,9 +294,10 @@ export function CareersDirectory({ openings }: CareersDirectoryProps) {
                   />
                 </span>
               </div>
-            </Link>
+              </Link>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGrid>
       )}
     </section>
   );

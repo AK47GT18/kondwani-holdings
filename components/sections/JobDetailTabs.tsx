@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { useId, useState } from "react";
 import { LuCheck } from "react-icons/lu";
 
 interface JobDetailTabsProps {
@@ -17,6 +18,8 @@ export function JobDetailTabs({
   const [activeTab, setActiveTab] = useState<
     "responsibilities" | "requirements" | "benefits"
   >("responsibilities");
+  const baseId = useId();
+  const prefersReduced = useReducedMotion();
 
   const tabs = [
     {
@@ -59,14 +62,26 @@ export function JobDetailTabs({
               role="tab"
               aria-selected={isSelected}
               onClick={() => setActiveTab(tab.id)}
-              className={`inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-colors ${
+              className={`relative inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-colors ${
                 isSelected
-                  ? "border-purple-brand bg-purple-brand text-white"
+                  ? "border-purple-brand text-white"
                   : "border-border-subtle bg-white text-foreground hover:border-purple-brand/45"
               }`}
             >
-              <span>{tab.label}</span>
-              <span className={isSelected ? "text-[#dfd7ec]" : "text-muted"}>
+              {isSelected && (
+                <motion.span
+                  layoutId={`${baseId}-job-pill`}
+                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-full bg-purple-brand"
+                />
+              )}
+              <span className="relative z-10">{tab.label}</span>
+              <span
+                className={`relative z-10 ${
+                  isSelected ? "text-[#dfd7ec]" : "text-muted"
+                }`}
+              >
                 {tab.count}
               </span>
             </button>
@@ -75,7 +90,13 @@ export function JobDetailTabs({
       </div>
 
       <div role="tabpanel" className="mt-6">
-        <ul className="space-y-3 text-sm leading-relaxed text-foreground">
+        <motion.ul
+          key={activeTab}
+          initial={prefersReduced ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          className="space-y-3 text-sm leading-relaxed text-foreground"
+        >
           {activeItems.map((item) => (
             <li key={item} className="flex items-start gap-3">
               <LuCheck
@@ -85,7 +106,7 @@ export function JobDetailTabs({
               <span>{item}</span>
             </li>
           ))}
-        </ul>
+        </motion.ul>
       </div>
     </div>
   );

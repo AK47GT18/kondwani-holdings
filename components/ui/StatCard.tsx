@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LuArrowUpRight } from "react-icons/lu";
+import { CountUp } from "./MotionPrimitives";
 
 export type StatCardVariant = "neutral" | "purple";
 
@@ -37,7 +38,7 @@ export function StatCard({
               isPurple ? "text-white" : "text-purple-brand"
             }`}
           >
-            {value}
+            <CountUp value={value} />
           </p>
           <h3
             className={`mt-2 text-sm font-semibold tracking-tight ${

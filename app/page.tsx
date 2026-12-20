@@ -5,6 +5,7 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { PortfolioSection } from "@/components/sections/PortfolioSection";
 import { SiteCtaBanner } from "@/components/sections/SiteCtaBanner";
 import { ImageCard } from "@/components/ui/ImageCard";
+import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { Reveal, ScrollProgressBar } from "@/components/ui/MotionPrimitives";
 import { StatCard } from "@/components/ui/StatCard";
 import { TabSection } from "@/components/ui/TabSection";
@@ -130,6 +131,8 @@ export default function Home() {
         phone={SITE_INFO.phone}
         hours={SITE_INFO.hours}
       />
+
+      <BackToTopButton />
     </div>
   );
 }
