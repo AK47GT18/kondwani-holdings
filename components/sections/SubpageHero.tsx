@@ -1,3 +1,6 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 
 interface SubpageHeroProps {
@@ -15,6 +18,8 @@ export function SubpageHero({
   imageAlt = "Kondani Holdings Group",
   paddedBottom = false,
 }: SubpageHeroProps) {
+  const prefersReduced = useReducedMotion();
+
   return (
     <section
       className={`relative flex items-center justify-center overflow-hidden bg-purple-deep pt-32 text-center text-white sm:pt-36 ${
@@ -35,14 +40,19 @@ export function SubpageHero({
         aria-hidden="true"
         className="absolute inset-0 bg-gradient-to-b from-purple-deep/85 via-purple-brand/75 to-purple-deep/90"
       />
-      <div className="relative z-10 mx-auto max-w-3xl px-5">
+      <motion.div
+        initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 mx-auto max-w-3xl px-5"
+      >
         <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
           {title}
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#dfd7ec] sm:text-base">
           {description}
         </p>
-      </div>
+      </motion.div>
     </section>
   );
 }

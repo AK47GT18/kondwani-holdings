@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LuArrowRight, LuClock, LuMapPin } from "react-icons/lu";
 import type { CareerOpening } from "@/lib/kondani-data";
+import { StaggerGrid, StaggerItem } from "../ui/MotionPrimitives";
 import { PillButton } from "../ui/PillButton";
 
 interface CareersPreviewProps {
@@ -41,12 +42,10 @@ export function CareersPreview({
           </PillButton>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <StaggerGrid className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
           {openings.map((role) => (
-            <article
-              key={role.id}
-              className="flex flex-col justify-between rounded-2xl bg-white p-6 shadow-sm transition-shadow duration-200 hover:shadow-md"
-            >
+            <StaggerItem key={role.id}>
+              <article className="flex h-full flex-col justify-between rounded-2xl bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
               <div>
                 <p className="text-xs font-semibold text-purple-brand">
                   {role.subsidiary}
@@ -83,9 +82,10 @@ export function CareersPreview({
                   <LuArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </div>
-            </article>
+              </article>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGrid>
       </div>
     </section>
   );

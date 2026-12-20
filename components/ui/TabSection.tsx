@@ -1,5 +1,6 @@
 "use client";
 
+import { motion, useReducedMotion } from "framer-motion";
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { PillButton } from "./PillButton";
 
@@ -25,6 +26,7 @@ export function TabSection({
   const [activeId, setActiveId] = useState(tabs[0]?.id ?? "");
   const baseId = useId();
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const prefersReduced = useReducedMotion();
 
   const handleKeyDown = (
     event: KeyboardEvent<HTMLButtonElement>,
@@ -110,7 +112,12 @@ export function TabSection({
               tabIndex={isSelected ? 0 : undefined}
               className="focus-visible:outline-none"
             >
-              <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-12">
+              <motion.div
+                initial={prefersReduced ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-12"
+              >
                 <div className="lg:col-span-4">
                   <p className="inline-flex items-center gap-2 text-xs font-medium text-muted">
                     <span
@@ -134,7 +141,7 @@ export function TabSection({
                     </PillButton>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             </div>
           );
         })}

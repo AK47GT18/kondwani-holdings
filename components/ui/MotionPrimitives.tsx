@@ -1,25 +1,41 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "framer-motion";
 import type { ReactNode } from "react";
 
-export type RevealVariant = "up" | "left" | "right" | "pop";
+export type RevealVariant =
+  | "up"
+  | "down"
+  | "left"
+  | "right"
+  | "pop"
+  | "fade"
+  | "blur";
 
 interface RevealProps {
   children: ReactNode;
   variant?: RevealVariant;
   delay?: number;
+  duration?: number;
   className?: string;
 }
 
 const VARIANT_HIDDEN: Record<
   RevealVariant,
-  { opacity: number; x?: number; y?: number; scale?: number }
+  { opacity: number; x?: number; y?: number; scale?: number; filter?: string }
 > = {
-  up: { opacity: 0, y: 18 },
-  left: { opacity: 0, x: -20 },
-  right: { opacity: 0, x: 20 },
-  pop: { opacity: 0, y: 10, scale: 0.96 },
+  up: { opacity: 0, y: 20 },
+  down: { opacity: 0, y: -20 },
+  left: { opacity: 0, x: -24 },
+  right: { opacity: 0, x: 24 },
+  pop: { opacity: 0, y: 12, scale: 0.96 },
+  fade: { opacity: 0 },
+  blur: { opacity: 0, y: 12, filter: "blur(6px)" },
 };
 
 const VARIANT_VISIBLE = {
@@ -27,12 +43,14 @@ const VARIANT_VISIBLE = {
   x: 0,
   y: 0,
   scale: 1,
+  filter: "blur(0px)",
 };
 
 export function Reveal({
   children,
   variant = "up",
   delay = 0,
+  duration = 0.5,
   className = "",
 }: RevealProps) {
   const prefersReduced = useReducedMotion();
@@ -46,10 +64,120 @@ export function Reveal({
       initial={VARIANT_HIDDEN[variant]}
       whileInView={VARIANT_VISIBLE}
       viewport={{ once: false, amount: 0.12 }}
-      transition={{ duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}
     </motion.div>
+  );
+}
+
+export function StaggerGrid({
+  children,
+  stagger = 0.08,
+  className = "",
+}: {
+  children: ReactNode;
+  stagger?: number;
+  className?: string;
+}) {
+  const prefersReduced = useReducedMotion();
+
+  if (prefersReduced) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <motion.div
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: false, amount: 0.1 }}
+      variants={{
+        hidden: {},
+        visible: {
+          transition: {
+            staggerChildren: stagger,
+          },
+        },
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function StaggerItem({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  const prefersReduced = useReducedMotion();
+
+  if (prefersReduced) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <motion.div
+      variants={{
+        hidden: { opacity: 0, y: 16 },
+        visible: {
+          opacity: 1,
+          y: 0,
+          transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+        },
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function HoverLift({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  const prefersReduced = useReducedMotion();
+
+  if (prefersReduced) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <motion.div
+      whileHover={{ y: -4 }}
+      whileTap={{ scale: 0.99 }}
+      transition={{ type: "spring", stiffness: 360, damping: 26 }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function ScrollProgressBar() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 200,
+    damping: 30,
+    restDelta: 0.001,
+  });
+  const prefersReduced = useReducedMotion();
+
+  if (prefersReduced) return null;
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      style={{ scaleX }}
+      className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-purple-brand via-[#7b4bb7] to-purple-brand"
+    />
   );
 }

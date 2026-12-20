@@ -41,7 +41,7 @@ export default function AboutPage() {
       {/* 1. Who We Are & Company Story */}
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24 lg:px-10">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+          <Reveal variant="left" className="lg:col-span-6">
             <p className="inline-flex items-center gap-2 text-xs font-medium text-muted">
               <span
                 aria-hidden="true"
@@ -78,10 +78,10 @@ export default function AboutPage() {
                 </div>
               ))}
             </dl>
-          </div>
+          </Reveal>
 
           {/* Editorial Dual-Photo Composition */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-6">
+          <Reveal variant="right" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-6">
             <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-border-subtle">
               <Image
                 src="/images/card-leadership.jpg"
@@ -100,15 +100,16 @@ export default function AboutPage() {
                 className="object-cover"
               />
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* 2. Vision & Mission — Seamless Dark-Purple Editorial Band */}
-      <section
-        id="vision-mission"
-        className="bg-purple-deep py-16 text-white sm:py-24"
-      >
+      <Reveal variant="blur">
+        <section
+          id="vision-mission"
+          className="bg-purple-deep py-16 text-white sm:py-24"
+        >
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Vision */}
@@ -147,6 +148,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      </Reveal>
 
       {/* 3. Featured Group Projects & Initiatives */}
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24 lg:px-10">

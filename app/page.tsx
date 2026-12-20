@@ -5,7 +5,7 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { PortfolioSection } from "@/components/sections/PortfolioSection";
 import { SiteCtaBanner } from "@/components/sections/SiteCtaBanner";
 import { ImageCard } from "@/components/ui/ImageCard";
-import { Reveal } from "@/components/ui/MotionPrimitives";
+import { Reveal, ScrollProgressBar } from "@/components/ui/MotionPrimitives";
 import { StatCard } from "@/components/ui/StatCard";
 import { TabSection } from "@/components/ui/TabSection";
 import {
@@ -21,6 +21,7 @@ import {
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-white text-foreground">
+      <ScrollProgressBar />
       <a
         href="#main-content"
         className="visually-hidden fixed left-4 top-4 z-50 rounded-full bg-purple-brand px-4 py-2 text-xs font-medium text-white shadow-lg"

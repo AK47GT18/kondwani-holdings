@@ -10,6 +10,7 @@ import {
   LuPackage,
   LuSprout,
 } from "react-icons/lu";
+import { StaggerGrid, StaggerItem } from "../ui/MotionPrimitives";
 import { PillButton } from "../ui/PillButton";
 
 export interface SubsidiaryItem {
@@ -80,14 +81,15 @@ export function PortfolioSection({
           </PillButton>
         </div>
 
-        {/* 3-Column Borderless Photographic Summary Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+        {/* 3-Column Borderless Photographic Summary Grid with Stagger */}
+        <StaggerGrid className="mt-12 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => {
             const Icon = SECTOR_ICONS[item.sector] ?? LuBuilding2;
             const imageSrc =
               SECTOR_IMAGES[item.sector] ?? "/images/card-operations.jpg";
             return (
-              <article key={item.number} className="group flex flex-col">
+              <StaggerItem key={item.number}>
+                <article className="group flex flex-col">
                 <Link
                   href={item.href ?? "/services"}
                   className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl shadow-sm"
@@ -136,10 +138,11 @@ export function PortfolioSection({
                     />
                   </Link>
                 </div>
-              </article>
+                </article>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerGrid>
       </div>
     </section>
   );
